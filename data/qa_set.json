@@ -90,13 +90,17 @@
     "query_text": "Can you remind me what that FM-Index retrieval-generation paper actually did about the failure mode they found, something about pruning too aggressively during constrained decoding? They built two separate fixes around it -- I just don't remember which section covered it.",
     "gold_paper_id": "2025.acl-long.819",
     "gold_artifact_id": null,
+    "gold_artifact_ids": [
+      "2025.acl-long.819#passage_002",
+      "2025.acl-long.819#passage_009",
+      "2025.acl-long.819#passage_011",
+      "2025.acl-long.819#passage_049",
+      "2025.acl-long.819#passage_101",
+      "2025.acl-long.819#passage_136"
+    ],
     "gold_modality": "passage",
     "qualitative": true,
     "reference_answer": "They introduce two fixes: hierarchical FM-Index constraints, which generate corpus-constrained clues to narrow down to a relevant subset of documents before evidence generation, and a forward-looking constrained decoding strategy that considers the relevance of future sequences to improve evidence accuracy. Together these address the 'false pruning' problem, where correct evidence sequences get pruned due to errors made early in decoding. (\"RetroLLM: Empowering Large Language Models to Retrieve Fine-grained Evidence within Generation\" -- Xiaoxi Li, Jiajie Jin, Yujia Zhou, Yongkang Wu, Zhonghua Li, Qi Ye, Zhicheng Dou (Renmin University of China / Tsinghua / Huawei) (ACL 2025), discussed in \u00a72.2 and detailed in Appendix B.)",
-    "gold_keywords": [
-      "hierarchical",
-      "forward-looking"
-    ],
     "grounding_facts": [
       {
         "type": "text",
@@ -123,12 +127,12 @@
     "query_text": "I keep thinking of the knowledge-triple iterative retrieval paper -- it did clearly better than other multi-round retrieval approaches on some multi-hop benchmark, but I can't remember which section had the actual numbers. What kind of gains did they report?",
     "gold_paper_id": "2025.acl-long.929",
     "gold_artifact_id": null,
-    "gold_modality": "passage",
-    "gold_keywords": [
-      "9.40",
-      "5.14",
-      "R@"
+    "gold_artifact_ids": [
+      "2025.acl-long.929#passage_001",
+      "2025.acl-long.929#passage_009",
+      "2025.acl-long.929#passage_058"
     ],
+    "gold_modality": "passage",
     "qualitative": false,
     "reference_answer": "About a 9.40% average improvement in R@3 and 5.14% in F1 over existing iterative RAG (iRAG) models on multi-hop QA datasets. (\"KiRAG: Knowledge-Driven Iterative Retriever for Enhancing Retrieval-Augmented Generation\" -- Jinyuan Fang, Zaiqiao Meng (University of Glasgow) (ACL 2025), stated in the abstract.)",
     "grounding_facts": [
@@ -180,11 +184,12 @@
     "query_text": "Wasn't there an Ant Group paper on multi-semantic RAG that reported a solid improvement range over existing methods somewhere in the results? I couldn't tell you which table or the exact percentage.",
     "gold_paper_id": "2025.emnlp-main.1151",
     "gold_artifact_id": null,
-    "gold_modality": "passage",
-    "gold_keywords": [
-      "10%-30%",
-      "improvement"
+    "gold_artifact_ids": [
+      "2025.emnlp-main.1151#passage_001",
+      "2025.emnlp-main.1151#passage_010",
+      "2025.emnlp-main.1151#passage_062"
     ],
+    "gold_modality": "passage",
     "qualitative": false,
     "reference_answer": "MS-RAG reports roughly a 10%-30% improvement in retrieval accuracy over existing methods. (\"MS-RAG: Simple and Effective Multi-Semantic Retrieval-Augmented Generation\" -- Xiaozhou You, Yahui Luo (Ant Group) (EMNLP 2025), stated in the abstract.)",
     "grounding_facts": [
@@ -208,11 +213,14 @@
     "query_text": "There's a multi-hop QA paper where two coupled processes run side by side -- one drives the reasoning and figures out what's still missing, the other organizes everything retrieved so far into a running knowledge outline that feeds back into the first. They report getting close to, or even beating, oracle-level retrieval performance. How do the two pieces actually work together?",
     "gold_paper_id": "2025.acl-long.1539",
     "gold_artifact_id": null,
-    "gold_modality": "passage",
-    "gold_keywords": [
-      "RaQ",
-      "pKA"
+    "gold_artifact_ids": [
+      "2025.acl-long.1539#passage_001",
+      "2025.acl-long.1539#passage_007",
+      "2025.acl-long.1539#passage_009",
+      "2025.acl-long.1539#passage_019",
+      "2025.acl-long.1539#passage_051"
     ],
+    "gold_modality": "passage",
     "qualitative": false,
     "reference_answer": "That's DualRAG -- its two coupled processes are Reasoning-augmented Querying (RaQ) and progressive Knowledge Aggregation (pKA), and the paper reports approaching, and in some cases surpassing, the performance achieved with oracle knowledge access. (\"DualRAG: A Dual-Process Approach to Integrate Reasoning and Retrieval for Multi-Hop Question Answering\" -- Rong Cheng, Jinyi Liu, Yan Zheng, et al. (Tianjin University) (ACL 2025), stated in the abstract and detailed in \u00a73.1.)",
     "grounding_facts": [
@@ -233,13 +241,13 @@
     "query_text": "A paper introducing a new benchmark specifically for code search and code-related retrieval tasks, because they felt existing tests didn't cover enough programming languages or task types, and models were just gaming the old leaderboards. What gap were they specifically addressing?",
     "gold_paper_id": "2025.acl-long.1072",
     "gold_artifact_id": null,
+    "gold_artifact_ids": [
+      "2025.acl-long.1072#passage_001",
+      "2025.acl-long.1072#passage_007"
+    ],
     "gold_modality": "passage",
     "qualitative": false,
     "reference_answer": "COIR addresses the lack of a comprehensive code retrieval benchmark -- prior work didn't adequately represent diverse code domains/tasks, and models were overfitting to existing leaderboards. (\"COIR: A Comprehensive Benchmark for Code Information Retrieval Models\" -- Xiangyang Li, Kuicai Dong, Yi Quan Lee, Wei Xia, Hao Zhang, Xinyi Dai, Yasheng Wang, Ruiming Tang (Huawei Noah's Ark Lab) (ACL 2025), stated in the abstract and introduction.)",
-    "gold_keywords": [
-      "code retrieval",
-      "overfit"
-    ],
     "grounding_facts": [
       {
         "type": "text",
@@ -261,13 +269,15 @@
     "query_text": "A paper proposing a retrieval method that breaks documents down into small subject-relation-object style facts, then iteratively pulls in whichever of these bite-sized facts are still missing to complete a chain of reasoning toward the answer. How does it decide which fact to fetch next at each step?",
     "gold_paper_id": "2025.acl-long.929",
     "gold_artifact_id": null,
+    "gold_artifact_ids": [
+      "2025.acl-long.929#passage_018",
+      "2025.acl-long.929#passage_019",
+      "2025.acl-long.929#passage_008",
+      "2025.acl-long.929#passage_001"
+    ],
     "gold_modality": "passage",
     "qualitative": false,
     "reference_answer": "KiRAG decomposes documents into knowledge triples and uses a reasoning-driven Reasoning Chain Aligner to dynamically identify which knowledge triples are needed to bridge information gaps at each iterative retrieval step. (\"KiRAG: Knowledge-Driven Iterative Retriever for Enhancing Retrieval-Augmented Generation\" -- Jinyuan Fang, Zaiqiao Meng (University of Glasgow) (ACL 2025), \u00a73.2 \"Knowledge-Driven Iterative Retrieval.\")",
-    "gold_keywords": [
-      "knowledge triples",
-      "reasoning"
-    ],
     "grounding_facts": [
       {
         "type": "text",

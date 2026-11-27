@@ -239,6 +239,14 @@
       "2025.acl-long.819"
     ],
     "gold_artifact_id": null,
+    "gold_artifact_ids": [
+      "2025.acl-long.819#passage_002",
+      "2025.acl-long.819#passage_009",
+      "2025.acl-long.819#passage_011",
+      "2025.acl-long.819#passage_049",
+      "2025.acl-long.819#passage_101",
+      "2025.acl-long.819#passage_136"
+    ],
     "predicted_ranked_papers": [
       "2025.acl-long.819",
       "2025.acl-long.1089",
@@ -297,6 +305,11 @@
       "2025.acl-long.929"
     ],
     "gold_artifact_id": null,
+    "gold_artifact_ids": [
+      "2025.acl-long.929#passage_001",
+      "2025.acl-long.929#passage_009",
+      "2025.acl-long.929#passage_058"
+    ],
     "predicted_ranked_papers": [
       "2025.acl-long.929",
       "2025.acl-long.1089",
@@ -418,6 +431,11 @@
       "2025.emnlp-main.1151"
     ],
     "gold_artifact_id": null,
+    "gold_artifact_ids": [
+      "2025.emnlp-main.1151#passage_001",
+      "2025.emnlp-main.1151#passage_010",
+      "2025.emnlp-main.1151#passage_062"
+    ],
     "predicted_ranked_papers": [
       "2025.emnlp-main.1151",
       "2025.acl-long.929",
@@ -471,6 +489,13 @@
       "2025.acl-long.1539"
     ],
     "gold_artifact_id": null,
+    "gold_artifact_ids": [
+      "2025.acl-long.1539#passage_001",
+      "2025.acl-long.1539#passage_007",
+      "2025.acl-long.1539#passage_009",
+      "2025.acl-long.1539#passage_019",
+      "2025.acl-long.1539#passage_051"
+    ],
     "predicted_ranked_papers": [
       "2025.acl-long.1089",
       "2025.acl-long.1539",
@@ -529,6 +554,10 @@
       "2025.acl-long.1072"
     ],
     "gold_artifact_id": null,
+    "gold_artifact_ids": [
+      "2025.acl-long.1072#passage_001",
+      "2025.acl-long.1072#passage_007"
+    ],
     "predicted_ranked_papers": [
       "2025.acl-long.1072",
       "2025.acl-long.1528",
@@ -587,6 +616,12 @@
       "2025.acl-long.929"
     ],
     "gold_artifact_id": null,
+    "gold_artifact_ids": [
+      "2025.acl-long.929#passage_018",
+      "2025.acl-long.929#passage_019",
+      "2025.acl-long.929#passage_008",
+      "2025.acl-long.929#passage_001"
+    ],
     "predicted_ranked_papers": [
       "2025.acl-long.929",
       "2025.acl-long.1539",
@@ -614,8 +649,8 @@
     ],
     "paper_recall_at_1": true,
     "paper_recall_at_5": true,
-    "evidence_recall_at_1": true,
-    "evidence_recall_at_5": true,
+    "evidence_recall_at_1": false,
+    "evidence_recall_at_5": false,
     "generated_answer": "KiRAG breaks documents down into small subject-relation-object style facts, then iteratively pulls in these facts to complete a chain of reasoning toward the answer. It decides which fact to fetch next based on the relevance and reliability of the knowledge triples, aiming to avoid irrelevant documents and inaccurate thoughts. This approach ensures a more focused and factually reliable retrieval process.\n\nSource: \"KiRAG: Knowledge-Driven Iterative Retriever for Enhancing Retrieval-Augmented Generation\" -- Jinyuan Fang, Zaiqiao Meng (University of Glasgow) (ACL 2025)",
     "reference_answer": "KiRAG decomposes documents into knowledge triples and uses a reasoning-driven Reasoning Chain Aligner to dynamically identify which knowledge triples are needed to bridge information gaps at each iterative retrieval step. (KiRAG, \u00a73.2 \"Knowledge-Driven Iterative Retrieval.\")",
     "qualitative": false,

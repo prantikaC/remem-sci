@@ -23,6 +23,9 @@ def evidence_hit(top_artifacts, catalog_by_id, qa, n):
     gold_ids = gold_ids_of(qa)
     if qa.get("gold_artifact_id"):
         return any(a["artifact_id"] == qa["gold_artifact_id"] for a in top)
+    # Answer stated in several places: any of the annotated acceptable units counts.
+    if qa.get("gold_artifact_ids"):
+        return any(a["artifact_id"] in qa["gold_artifact_ids"] for a in top)
     kws = qa.get("gold_keywords")
     if kws:
         kws = [k.lower() for k in kws]
@@ -81,6 +84,7 @@ def main(out_name="results/results.json", qa_name="data/qa_set.json"):
         results.append({
             "id": qa["id"], "case": qa["case"], "query": qa["query_text"],
             "gold_paper_ids": gold_ids, "gold_artifact_id": qa["gold_artifact_id"],
+            "gold_artifact_ids": qa.get("gold_artifact_ids"),
             "predicted_ranked_papers": res["ranked_papers"],
             "predicted_top_artifact": res["top_artifact_id"],
             "predicted_top5_artifacts": [a["artifact_id"] for a in res["top_artifacts"]],

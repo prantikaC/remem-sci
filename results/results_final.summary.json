@@ -28,8 +28,8 @@
       "n": 4,
       "paper_recall_at_1": 0.75,
       "paper_recall_at_5": 1.0,
-      "evidence_recall_at_1": 0.5,
-      "evidence_recall_at_5": 1.0,
+      "evidence_recall_at_1": 0.25,
+      "evidence_recall_at_5": 0.75,
       "objective_grounding": {
         "pass": 2,
         "partial": 1,
@@ -77,8 +77,8 @@
     "n": 24,
     "paper_recall_at_1": 0.875,
     "paper_recall_at_5": 1.0,
-    "evidence_recall_at_1": 0.2916666666666667,
-    "evidence_recall_at_5": 0.5833333333333334,
+    "evidence_recall_at_1": 0.25,
+    "evidence_recall_at_5": 0.5416666666666666,
     "objective_grounding": {
       "pass": 7,
       "partial": 7,

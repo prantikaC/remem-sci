@@ -128,7 +128,8 @@ into a chat box: informal, hedged, and referring to papers by nickname or descri
 | `query_text` | The question as the researcher would ask it |
 | `gold_paper_id` / `gold_paper_ids` | The correct paper (one, or several for Case 5) |
 | `gold_artifact_id` | The exact gold evidence artifact, when there is a single one (13 questions) |
-| `gold_keywords` | Otherwise: keywords that a gold-paper passage must contain to count as the evidence (7 questions) |
+| `gold_artifact_ids` | When the answer is stated in several places: the set of acceptable gold artifacts, each checked by hand to state the full answer (6 questions) |
+| `gold_keywords` | Keywords for the one Case 6 question with no gold artifact; not used for recall (1 question) |
 | `gold_keywords_by_paper` | Case 5: keywords per gold paper; each paper must independently surface matching evidence (4 questions) |
 | `gold_modality` | Modality of the gold evidence: passage (11), table (10), figure (3) |
 | `reference_answer` | The verified answer, with a full citation and its location (table / figure / section) |
@@ -172,7 +173,7 @@ external API is used.
 |---|---|
 | **Paper R@1** | The top-ranked paper is a gold paper |
 | **Paper R@5** | All gold papers are among the top 5 ranked papers |
-| **Evidence R@1 / R@5** | The gold evidence is among the top 1 / 5 reranked artifacts: an exact `gold_artifact_id` match, or a gold-paper passage containing a `gold_keywords` term, or (Case 5) matching evidence from *every* gold paper |
+| **Evidence R@1 / R@5** | The gold evidence is among the top 1 / 5 reranked artifacts: an exact `gold_artifact_id` match, or any artifact in `gold_artifact_ids`, or (Case 5) matching evidence from *every* gold paper |
 | **Objective grounding** | The share of `grounding_facts` found in the generated answer: **pass** = all, **partial** = some, **fail** = none |
 | **Answer Correct** | Cases 1–5: grounding is **pass** (partial counts as incorrect) **and** the cited papers are exactly the gold papers. Case 6: correct if the answer says the claim is not supported by the evidence, or explicitly corrects it with accurate information; incorrect if it confirms the false premise |
 
@@ -193,11 +194,11 @@ gold paper, and Case 6 is about catching the false premise, not about recall.
 |---|---|---|---|---|---|---|
 | 1 | 4 | 100% | 100% | 50% | 75% | 1/4 (25%) |
 | 2 | 4 | 100% | 100% | 50% | 75% | 1/4 (25%) |
-| 3 | 4 | 75% | 100% | 50% | 100% | 2/4 (50%) |
+| 3 | 4 | 75% | 100% | 25% | 75% | 2/4 (50%) |
 | 4 | 4 | 75% | 100% | 25% | 50% | 1/4 (25%) |
 | 5 | 4 | multi-paper evaluation | | | | 1/4 (25%) |
 | 6 | 4 | recall not applicable | | | | 1/4 (25%) |
-| **Cases 1–4** | 16 | **87.5%** | **100%** | **43.75%** | **75%** | **5/16 (31.25%)** |
+| **Cases 1–4** | 16 | **87.5%** | **100%** | **37.5%** | **68.75%** | **5/16 (31.25%)** |
 | **All** | 24 | | | | | **7/24 (29.17%)** |
 
 Objective grounding (pass / partial / fail): Case 1: 1/0/3 · Case 2: 1/0/3 · Case 3: 2/1/1 ·
@@ -206,7 +207,7 @@ Case 4: 1/1/2 · Case 5: 2/2/0 · Case 6: 0/3/1 · total 7/7/10.
 For reference, multi-paper retrieval for Case 5 reached Paper R@5 = 100% and Evidence R@5 = 50%.
 
 **Main finding.** Finding a plausible paper is much easier than finding the specific evidence: Paper R@5
-is 100% while Evidence R@5 is 75% (Cases 1–4). Finding the evidence is in turn easier than producing a
+is 100% while Evidence R@5 is 68.75% (Cases 1–4). Finding the evidence is in turn easier than producing a
 correct, correctly cited answer: Answer Correct is 31.25%. Paper identification, evidence localization
 and answer grounding behave as three separate capabilities.
 
@@ -214,6 +215,12 @@ and answer grounding behave as three separate capabilities.
 run. Case 5 was rewritten afterwards so that it matches the Cross-Paper definition, and its four questions
 were then run again with the same pipeline. Each question's `run` field records which run it comes from.
 Questions are scored independently, so combining the two runs is valid.
+
+**Evidence annotation.** Six questions (q04, q17, q24, q25, q28, q47) have answers stated in several
+places in the paper. Their evidence was first matched by keyword; it is now matched against a hand-checked
+set of acceptable artifacts (`gold_artifact_ids`), which keeps scoring exact and automatic. This changed
+one result: for q25 a keyword matched a passage that does not state the answer, so q25 is now an evidence
+miss. Retrieval and generation were not re-run.
 
 ---
 
@@ -274,9 +281,9 @@ model declined instead of guessing, which is the right behaviour, but the questi
 
 ### Case 3: Paper-Uncertain Memory
 
-Paper R@1 drops to 75%, yet Evidence R@5 is 100%, the highest of any case, and so is Answer Correct
-(2 of 4). A distinctive description of the content leads straight to the evidence even when the paper
-itself is not ranked first.
+Paper R@1 drops to 75%, yet Evidence R@5 is still 75%, as high as Cases 1 and 2, and Answer Correct is
+the highest of any case (2 of 4). A distinctive description of the content can lead to the evidence even
+when the paper itself is not ranked first.
 
 **Success: `q17`.**
 > **Q:** *There's a multi-hop QA paper where two coupled processes run side by side -- one drives the reasoning and figures out what's still missing, the other organizes everything retrieved so far into a running knowledge outline that feeds back into the first. … How do the two pieces actually work together?*
