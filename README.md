@@ -101,7 +101,7 @@ one paper for another is realistic. Each PDF was converted with
 | 9 | [DRAE: Dynamic Retrieval-Augmented Expert Networks for Lifelong Learning and Task Adaptation in Robotics](https://aclanthology.org/2025.acl-long.1127/) | Yayu Long, Kewei Chen, Long Jin, Mingsheng Shang (Chinese Academy of Sciences) | ACL 2025 | Method: mixture-of-experts + RAG for robotics | 214 / 17 / 2 | distractor |
 | 10 | [NeuSym-RAG: Hybrid Neural Symbolic Retrieval with Multiview Structuring for PDF Question Answering](https://aclanthology.org/2025.acl-long.311/) | Ruisheng Cao, Hanchong Zhang, Tiancheng Huang, et al. (Shanghai Jiao Tong University) | ACL 2025 | Method: relational DB + vector store retrieval for PDF QA | 117 / 2 / 10 | q10 (C3), q36 (C6) |
 | 11 | [Mitigating Lost-in-Retrieval Problems in Retrieval Augmented Multi-Hop Question Answering](https://aclanthology.org/2025.acl-long.1089/) | Rongzhi Zhu, Xiangyu Liu, Zequn Sun, Yiwei Wang, Wei Hu (Nanjing University) | ACL 2025 | Method: entity-aware multi-hop retrieval (ChainRAG) | 94 / 3 / 5 | q13 (C5) |
-| 12 | [MS-RAG: Simple and Effective Multi-Semantic Retrieval-Augmented Generation](https://aclanthology.org/2025.emnlp-main.1151/) | Xiaozhou You, Yahui Luo (Ant Group) | EMNLP 2025 | Method: knowledge graph + dense multi-level indexing | 91 / 9 / 2 | q47 (C2) |
+| 12 | [MS-RAG: Simple and Effective Multi-Semantic Retrieval-Augmented Generation](https://aclanthology.org/2025.emnlp-main.1151/) | Xiaozhou You, Yahui Luo, Lihong Gu (Ant Group) | EMNLP 2025 | Method: knowledge graph + dense multi-level indexing | 91 / 9 / 2 | q47 (C2) |
 | 13 | [M3GQA: A Multi-Entity Multi-Hop Multi-Setting Graph Question Answering Benchmark](https://aclanthology.org/2025.acl-long.1478/) | Boci Peng, Yongchao Liu, Xiaohe Bo, et al. (Peking University / Ant Group) | ACL 2025 | Benchmark: GraphRAG, multi-entity questions | 147 / 5 / 2 | q15 (C5) |
 | 14 | [Attention-guided Self-reflection for Zero-shot Hallucination Detection in Large Language Models](https://aclanthology.org/2025.emnlp-main.1063/) | Qiang Liu, Xinlong Chen, Yue Ding, Bowen Song, et al. (CASIA / Ant Group) | EMNLP 2025 | Method: zero-shot hallucination detection (AGSER) | 102 / 11 / 2 | distractor |
 | 15 | [DualRAG: A Dual-Process Approach to Integrate Reasoning and Retrieval for Multi-Hop Question Answering](https://aclanthology.org/2025.acl-long.1539/) | Rong Cheng, Jinyi Liu, Yan Zheng, et al. (Tianjin University) | ACL 2025 | Method: coupled reasoning + retrieval for multi-hop QA | 130 / 5 / 2 | q17 (C3), q13 (C5) |
@@ -113,6 +113,8 @@ papers have no question pointed at them, but they are indexed and compete in eve
 [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/) license. The extracted
 text, tables and figures in `corpus/` and `index/` are redistributed here with attribution to the papers
 above.
+
+**License of the code.** The code in this repository is released under the MIT License (see `LICENSE`).
 
 ---
 
@@ -221,6 +223,9 @@ places in the paper. Their evidence was first matched by keyword; it is now matc
 set of acceptable artifacts (`gold_artifact_ids`), which keeps scoring exact and automatic. This changed
 one result: for q25 a keyword matched a passage that does not state the answer, so q25 is now an evidence
 miss. Retrieval and generation were not re-run.
+
+**Author metadata.** Lihong Gu was missing from MS-RAG's author list in `papers.json` and has since been
+added. Citations in `results/results_final.json` were generated before this fix and still omit the name.
 
 ---
 

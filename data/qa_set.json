@@ -191,7 +191,7 @@
     ],
     "gold_modality": "passage",
     "qualitative": false,
-    "reference_answer": "MS-RAG reports roughly a 10%-30% improvement in retrieval accuracy over existing methods. (\"MS-RAG: Simple and Effective Multi-Semantic Retrieval-Augmented Generation\" -- Xiaozhou You, Yahui Luo (Ant Group) (EMNLP 2025), stated in the abstract.)",
+    "reference_answer": "MS-RAG reports roughly a 10%-30% improvement in retrieval accuracy over existing methods. (\"MS-RAG: Simple and Effective Multi-Semantic Retrieval-Augmented Generation\" -- Xiaozhou You, Yahui Luo, Lihong Gu (Ant Group) (EMNLP 2025), stated in the abstract.)",
     "grounding_facts": [
       {
         "type": "text",
@@ -601,7 +601,7 @@
       "knowledge triples"
     ],
     "qualitative": true,
-    "reference_answer": "You've got the paper right -- that's KiRAG -- but mixed up the mechanism. KiRAG decomposes documents into knowledge triples and uses a Reasoning Chain Aligner to dynamically figure out which triples are needed at each retrieval step. The chunk-level/relation-level/entity-level knowledge-graph-plus-dense-vector indexing you're describing is actually a different paper, MS-RAG. (\"KiRAG: Knowledge-Driven Iterative Retriever for Enhancing Retrieval-Augmented Generation\" -- Jinyuan Fang, Zaiqiao Meng (University of Glasgow) (ACL 2025), \u00a73.2; \"MS-RAG: Simple and Effective Multi-Semantic Retrieval-Augmented Generation\" -- Xiaozhou You, Yahui Luo (Ant Group) (EMNLP 2025), abstract.)",
+    "reference_answer": "You've got the paper right -- that's KiRAG -- but mixed up the mechanism. KiRAG decomposes documents into knowledge triples and uses a Reasoning Chain Aligner to dynamically figure out which triples are needed at each retrieval step. The chunk-level/relation-level/entity-level knowledge-graph-plus-dense-vector indexing you're describing is actually a different paper, MS-RAG. (\"KiRAG: Knowledge-Driven Iterative Retriever for Enhancing Retrieval-Augmented Generation\" -- Jinyuan Fang, Zaiqiao Meng (University of Glasgow) (ACL 2025), \u00a73.2; \"MS-RAG: Simple and Effective Multi-Semantic Retrieval-Augmented Generation\" -- Xiaozhou You, Yahui Luo, Lihong Gu (Ant Group) (EMNLP 2025), abstract.)",
     "grounding_facts": [
       {
         "type": "text",

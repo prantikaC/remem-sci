@@ -80,7 +80,7 @@
     "paper_id": "2025.emnlp-main.1151",
     "conf": "EMNLP2025",
     "title": "MS-RAG: Simple and Effective Multi-Semantic Retrieval-Augmented Generation",
-    "authors": "Xiaozhou You, Yahui Luo (Ant Group)",
+    "authors": "Xiaozhou You, Yahui Luo, Lihong Gu (Ant Group)",
     "nicknames": ["MS-RAG", "that Ant Group multi-semantic RAG paper"]
   },
   {
