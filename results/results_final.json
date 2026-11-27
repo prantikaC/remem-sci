@@ -465,7 +465,7 @@
     "paper_recall_at_5": true,
     "evidence_recall_at_1": true,
     "evidence_recall_at_5": true,
-    "generated_answer": "The evidence indicates that MS-RAG achieved a significant improvement in retrieval performance, with an average improvement of approximately 20.5% in R@2 and 8.4% in R@5 over existing methods. This improvement was observed across various benchmarks and retrieval settings, demonstrating a solid enhancement in multi-semantic RAG performance.\n\nSource: \"MS-RAG: Simple and Effective Multi-Semantic Retrieval-Augmented Generation\" -- Xiaozhou You, Yahui Luo (Ant Group) (EMNLP 2025)",
+    "generated_answer": "The evidence indicates that MS-RAG achieved a significant improvement in retrieval performance, with an average improvement of approximately 20.5% in R@2 and 8.4% in R@5 over existing methods. This improvement was observed across various benchmarks and retrieval settings, demonstrating a solid enhancement in multi-semantic RAG performance.\n\nSource: \"MS-RAG: Simple and Effective Multi-Semantic Retrieval-Augmented Generation\" -- Xiaozhou You, Yahui Luo, Lihong Gu (Ant Group) (EMNLP 2025)",
     "reference_answer": "MS-RAG reports roughly a 10%-30% improvement in retrieval accuracy over existing methods. (MS-RAG, stated in the abstract.)",
     "qualitative": false,
     "objective_grounding": {
@@ -1308,7 +1308,7 @@
     "paper_recall_at_5": true,
     "evidence_recall_at_1": false,
     "evidence_recall_at_5": false,
-    "generated_answer": "The evidence confirms that the knowledge-triple iterative retrieval paper combines a knowledge graph with dense vectors through chunk-level, relation-level, and entity-level indexes. This aligns with the researcher's recollection. Evidence 1, 2, 3, 4, and 5 all support this idea.\n\nSource: \"MS-RAG: Simple and Effective Multi-Semantic Retrieval-Augmented Generation\" -- Xiaozhou You, Yahui Luo (Ant Group) (EMNLP 2025)",
+    "generated_answer": "The evidence confirms that the knowledge-triple iterative retrieval paper combines a knowledge graph with dense vectors through chunk-level, relation-level, and entity-level indexes. This aligns with the researcher's recollection. Evidence 1, 2, 3, 4, and 5 all support this idea.\n\nSource: \"MS-RAG: Simple and Effective Multi-Semantic Retrieval-Augmented Generation\" -- Xiaozhou You, Yahui Luo, Lihong Gu (Ant Group) (EMNLP 2025)",
     "reference_answer": "You've got the paper right -- that's KiRAG -- but mixed up the mechanism. KiRAG decomposes documents into knowledge triples and uses a Reasoning Chain Aligner to dynamically figure out which triples are needed at each retrieval step. The chunk-level/relation-level/entity-level knowledge-graph-plus-dense-vector indexing you're describing is actually a different paper, MS-RAG. (KiRAG's mechanism from \u00a73.2; MS-RAG's from its abstract.)",
     "qualitative": true,
     "objective_grounding": {

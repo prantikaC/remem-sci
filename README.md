@@ -224,9 +224,6 @@ set of acceptable artifacts (`gold_artifact_ids`), which keeps scoring exact and
 one result: for q25 a keyword matched a passage that does not state the answer, so q25 is now an evidence
 miss. Retrieval and generation were not re-run.
 
-**Author metadata.** Lihong Gu was missing from MS-RAG's author list in `papers.json` and has since been
-added. Citations in `results/results_final.json` were generated before this fix and still omit the name.
-
 ---
 
 ## Results by case, with examples
