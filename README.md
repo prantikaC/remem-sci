@@ -67,16 +67,17 @@ one pipeline answers every question.
 │   ├── results_final.summary.json         # recall and grounding per case
 │   ├── results_final.answer_correct.json  # Answer Correct per question and per case
 │   └── paper_ranking_ablation_results.json
-├── common.py                    # paths, chunking, CSV->markdown, citation formatting
-├── vlm_utils.py                 # Qwen2.5-VL-7B-Instruct loader / generate()
-├── build_index.py               # corpus -> catalog + FAISS index
-├── answer.py                    # the retrieval + grounded generation pipeline
-├── evaluate.py                  # runs the QA set, computes paper/evidence recall
-├── grounding_check.py           # objective fact-coverage grounding check
-├── answer_correct.py            # final Answer Correct metric
-├── make_summary.py              # rebuilds a summary file from a results file
-├── paper_level_embeddings.py    # builds abstract / mean-pool paper embeddings (ablation)
-└── paper_ranking_ablation.py    # compares paper-ranking strategies (ablation)
+└── src/
+    ├── common.py                    # paths, chunking, CSV->markdown, citation formatting
+    ├── vlm_utils.py                 # Qwen2.5-VL-7B-Instruct loader / generate()
+    ├── build_index.py               # corpus -> catalog + FAISS index
+    ├── answer.py                    # the retrieval + grounded generation pipeline
+    ├── evaluate.py                  # runs the QA set, computes paper/evidence recall
+    ├── grounding_check.py           # objective fact-coverage grounding check
+    ├── answer_correct.py            # final Answer Correct metric
+    ├── make_summary.py              # rebuilds a summary file from a results file
+    ├── paper_level_embeddings.py    # builds abstract / mean-pool paper embeddings (ablation)
+    └── paper_ranking_ablation.py    # compares paper-ranking strategies (ablation)
 ```
 
 ---
@@ -414,14 +415,14 @@ pip install -r requirements.txt
 # models (downloaded from Hugging Face on first use):
 #   BAAI/bge-large-en-v1.5, BAAI/bge-reranker-base, Qwen/Qwen2.5-VL-7B-Instruct
 
-python build_index.py                     # optional: index/ is already included
-python evaluate.py results/my_run.json data/qa_set.json
-python grounding_check.py results/my_run.json data/qa_set.json
-python make_summary.py results/my_run.json
-python answer_correct.py results/my_run.json
+python src/build_index.py                     # optional: index/ is already included
+python src/evaluate.py results/my_run.json data/qa_set.json
+python src/grounding_check.py results/my_run.json data/qa_set.json
+python src/make_summary.py results/my_run.json
+python src/answer_correct.py results/my_run.json
 
-python paper_level_embeddings.py          # ablation
-python paper_ranking_ablation.py data/qa_set.json
+python src/paper_level_embeddings.py          # ablation
+python src/paper_ranking_ablation.py data/qa_set.json
 ```
 
 A full run used about 19 GB of GPU memory. To pick a GPU, set `CUDA_VISIBLE_DEVICES`; the code always

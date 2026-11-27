@@ -6,7 +6,7 @@ import json
 import re
 from pathlib import Path
 
-ROOT = Path(__file__).parent
+ROOT = Path(__file__).resolve().parent.parent  # repository root (scripts live in src/)
 CORPUS_DIR = ROOT / "corpus"
 INDEX_DIR = ROOT / "index"
 DATA_DIR = ROOT / "data"
